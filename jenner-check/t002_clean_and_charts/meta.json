@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_clean_and_charts",
+  "source_file": "BlackFriday.sas",
+  "source_blob_sha": "44fbd869c728f53d778c7dd286107deac76c544c",
+  "source_commit": "5e9320016893f5efa43f69ad31321c7022214934",
+  "notes": "Cleans Product_Category_2, builds DIST_PROD, PROD_DISTR (PROC SQL), SGPLOT histograms/box/bar charts and PROC TABULATE customer tables. Data: the PROC IMPORT of BlackFriday.csv is replaced by an inline 100-row DATALINES sample of that file; the %web_drop_table SAS Studio call is omitted; all analysis steps are unchanged."
+}
