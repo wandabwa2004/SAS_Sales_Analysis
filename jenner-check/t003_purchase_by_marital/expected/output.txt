@@ -1,0 +1,175 @@
+                                                   The Jenner System               08:21 Sunday, December 27, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.BFRIDAY           Observations          100
+                         Member Type          DATA                   Variables             12
+                         Engine               PARQUET                Indexes               0
+                         Created              12/27/2026 08:21:17    Observation Length    80
+                         Last Modified        12/27/2026 08:21:17    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    101
+Filename            /tmp/work/r_3df6c128ed6b488db03871faa6707870/work/3837386c-6c48-4030-b02b-9ac74c973b9f/bfriday.parqu
+                    et
+Release Created     1.5.149
+Host Created        LINUX
+Inode Number        3704741
+Access Permission   rw-r--r--
+File Size (bytes)   10354
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                     #    Variable                      Type    Len
+
+                                     4    Age                           Char      5
+                                     6    City_Category                 Char      1
+                                     3    Gender                        Char      1
+                                     8    Marital_Status                Num       8
+                                     5    Occupation                    Num       8
+                                     9    Product_Category_1            Num       8
+                                    10    Product_Category_2            Num       8
+                                    11    Product_Category_3            Num       8
+                                     2    Product_ID                    Char      9
+                                    12    Purchase                      Num       8
+                                     7    Stay_In_Current_City_Years    Char      2
+                                     1    User_ID                       Num       8
+
+
+                                           Exploration of  Black Friday Data       08:21 Sunday, December 27, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.BFRIDAY           Observations          100
+                         Member Type          DATA                   Variables             12
+                         Engine               PARQUET                Indexes               0
+                         Created              12/27/2026 08:21:17    Observation Length    80
+                         Last Modified        12/27/2026 08:21:17    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    101
+Filename            /tmp/work/r_3df6c128ed6b488db03871faa6707870/work/3837386c-6c48-4030-b02b-9ac74c973b9f/bfriday.parqu
+                    et
+Release Created     1.5.149
+Host Created        LINUX
+Inode Number        3704741
+Access Permission   rw-r--r--
+File Size (bytes)   10354
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                     #    Variable                      Type    Len
+
+                                     4    Age                           Char      5
+                                     6    City_Category                 Char      1
+                                     3    Gender                        Char      1
+                                     8    Marital_Status                Num       8
+                                     5    Occupation                    Num       8
+                                     9    Product_Category_1            Num       8
+                                    10    Product_Category_2            Num       8
+                                    11    Product_Category_3            Num       8
+                                     2    Product_ID                    Char      9
+                                    12    Purchase                      Num       8
+                                     7    Stay_In_Current_City_Years    Char      2
+                                     1    User_ID                       Num       8
+
+
+                                           Exploration of  Black Friday Data       08:21 Sunday, December 27, 2026     3
+
+                          Product_                                      City_              Stay_
+               User_ID       ID        Gender    Age     Occupation    Category    In_Current_City_Years
+
+               1000001    P00069042      F       0-17        10           A                  2
+               1000001    P00248942      F       0-17        10           A                  2
+
+               Marital_     Product_      Product_      Product_
+                Status     Category_1    Category_2    Category_3    Purchase
+
+                   0            3             .             .           8370
+                   0            1             6            14          15200
+
+
+                                              Null Values in all variables         08:21 Sunday, December 27, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                Product_ID     Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                                Gender         Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                                Age            Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                               City_Category    Frequency
+                                               --------------------------
+                                               NOT MISSING           100
+
+                                        Stay_In_Current_City_Years    Frequency
+                                        ---------------------------------------
+                                        NOT MISSING                        100
+
+                                                User_ID        Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                                Occupation     Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                              Marital_Status    Frequency
+                                              ---------------------------
+                                              NOT MISSING            100
+
+                                            Product_Category_1    Frequency
+                                            -------------------------------
+                                            NOT MISSING                100
+
+                                            Product_Category_2    Frequency
+                                            -------------------------------
+                                            MISSING                     31
+                                            NOT MISSING                 69
+
+                                            Product_Category_3    Frequency
+                                            -------------------------------
+                                            MISSING                     71
+                                            NOT MISSING                 29
+
+                                                Purchase       Frequency
+                                                ------------------------
+                                                NOT MISSING         100
+
+                                               Distribution of Purchases           08:21 Sunday, December 27, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Purchase
+                                                   Marital_Status = 0
+
+
+                                               Distribution of Purchases           08:21 Sunday, December 27, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Purchase
+                                                   Marital_Status = 1
+
+                                               Created by Herman Wandabwa

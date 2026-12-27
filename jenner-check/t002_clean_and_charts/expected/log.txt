@@ -1,0 +1,228 @@
+1
+2
+3
+4
+5          DATA WORK.BFriday;
+6          INFILE DATALINES DSD TRUNCOVER;
+7          INPUT User_ID Product_ID :$9. Gender :$1. Age :$5. Occupation City_Category :$1. Stay_In_Current_City_Years :$2. Marital_Status Product_Category_1 Product_Category_2 Product_Category_3 Purchase;
+8          DATALINES;
+109        ;
+110        RUN;
+
+NOTE: The data set WORK.BFRIDAY has 100 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        PROC CONTENTS DATA=WORK.BFriday; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114
+115        /*%web_open_table(WORK.IMPORT);
+116
+117        /*PRESENTATION 1. INTRODUCTION - METHODOLOGY*/
+118        TITLE "Exploration of  Black Friday Data";
+119        PROC CONTENTS DATA = WORK.bfriday;
+120        RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        /*OBSERVATIONS*/
+123        PROC PRINT DATA=WORK.BFriday (OBS=2) NOOBS LABEL ; RUN;
+
+NOTE: There were 2 observations read from the data set WORK.BFRIDAY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125
+126        TITLE "Null Values in all variables";
+127        /* CREATE A FORMAT TO GROUP MISSING AND NONMISSING */
+128        PROC FORMAT;
+129         VALUE $MISSFMT ' '='MISSING' OTHER='NOT MISSING';
+130         VALUE  MISSFMT  . ='MISSING' OTHER='NOT MISSING';
+131        RUN;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        PROC FREQ DATA=WORK.BFriday;
+134        FORMAT _CHAR_ $MISSFMT.; /* APPLY FORMAT FOR THE DURATION OF THIS PROC */
+135        TABLES _CHAR_ / MISSING MISSPRINT NOCUM NOPERCENT;
+136        FORMAT _NUMERIC_ MISSFMT.;
+137        TABLES _NUMERIC_ / MISSING MISSPRINT NOCUM NOPERCENT;
+138        RUN;
+NOTE: There were 100 observations read from the data set WORK.BFRIDAY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140
+141        /*UNIVARIATE ANALYSIS*/
+142        DATA WORK.CLEAN;
+143        SET WORK.BFriday;
+144        DROP PRODUCT_CATEGORY_3
+145
+146        RETAIN _PRODUCT_CATEGORY_2;
+147
+148        IF NOT MISSING(PRODUCT_CATEGORY_2) THEN _PRODUCT_CATEGORY_2=PRODUCT_CATEGORY_2;
+149        ELSE PRODUCT_CATEGORY_2=PRODUCT_CATEGORY_1;
+150        DROP _PRODUCT_CATEGORY_2;
+151        RUN;
+WARNING: The variable RETAIN in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 100 observations read from the data set WORK.BFRIDAY.
+NOTE: The data set WORK.CLEAN has 100 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+152
+153
+154        /*concatenate  two product categories*/
+155        DATA TEST;
+156        SET Work.clean;
+157        DIST_PROD = CATX('-',PRODUCT_CATEGORY_1, PRODUCT_CATEGORY_2);
+158        RUN;
+
+NOTE: There were 100 observations read from the data set WORK.CLEAN.
+NOTE: The data set WORK.TEST has 100 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+159
+160        /*Distribution of Purchases as Histogram*/
+161        PROC SGPLOT DATA = TEST;
+162        TITLE "Distribution of Purchases";
+163        FOOTNOTE "Created by Herman Wandabwa";
+164        HISTOGRAM PURCHASE /NBINS =20;
+165        DENSITY PURCHASE / TYPE = KERNEL;
+166        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.09 seconds
+      
+
+167
+168
+169        /*Distribution of Purchases as Histogram*/
+170        PROC SGPLOT DATA = TEST;
+171        TITLE "Marital Status Distribution of  Buyers - 1 for  Married and  0 for  Unmarried";
+172        FOOTNOTE "Created by Herman Wandabwa";
+173        HISTOGRAM Marital_Status /NBINS =20;
+174        DENSITY Marital_Status / TYPE = KERNEL;
+175        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+176
+177        /*PRODUCT DISTRIBUTION*/
+178        /*CREATE A TABLE AGGREGATED BY DISTINCT PRODUCT COUNTS*/
+179        PROC SQL;
+180        CREATE TABLE PROD_DISTR AS
+181        SELECT DIST_PROD,
+182        	   COUNT(DISTINCT USER_ID)AS NUMBER_OF_CUST,
+183        	   SUM(PURCHASE) AS TOTAL_SALES,
+184        	   AVG(PURCHASE) AS AVG_SALES,
+185        	   CITY_CATEGORY
+186        FROM TEST
+187        GROUP BY DIST_PROD, CITY_CATEGORY
+188        ;
+NOTE: Table WORK.PROD_DISTR created, with 58 rows and 5 columns.
+189        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+190
+191        /*SLIDE 9 PURCHASE DISTRIBUTION BOX PLOT*/
+192        PROC SGPLOT DATA = PROD_DISTR;
+193        TITLE "Average sales per product/ City";
+194        FOOTNOTE "Herman Wandabwa- Reporting";
+195        VBOX AVG_SALES / GROUP = CITY_CATEGORY GROUPDISPLAY=CLUSTER ;
+196
+197        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+198        QUIT;
+199
+200        /*Distribution of Customers*/
+201
+202        PROC TABULATE DATA=TEST;
+203        TITLE 'Customers Distribution Across Age, City Category, Gender and  Marital Status';
+204        FOOTNOTE "Herman Wandabwa- Reporting";
+205        CLASS AGE CITY_CATEGORY GENDER Marital_Status;
+206
+207        TABLE CITY_CATEGORY*(GENDER ALL), AGE='AGE GROUPS'*(PCTN='% ') ALL*(N PCTN) Marital_Status;
+208        RUN;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209
+210
+211        /*PART 1 BAR CHART*/
+212        PROC SGPLOT DATA = TEST;
+213        TITLE "Customers by Gender";
+214        FOOTNOTE "Herman Wandabwa- Reporting";
+215        VBAR CITY_CATEGORY / GROUP = GENDER GROUPDISPLAY=CLUSTER ;
+216
+217        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+218
+219        ODS LISTING STYLE=LISTING;
+220        ODS GRAPHICS / WIDTH=5IN HEIGHT=2.81IN;
+NOTE: ODS Graphics is ON (width=5in, height=2.81in, format=SVG).
+221
+222        TITLE 'TOP PRODUCT SALES BY NUMBER OF CUSTOMERS IN CITY CATEGORIES';
+223        PROC SGPLOT DATA=PROD_DISTR(WHERE =(DIST_PROD = '1-15' OR DIST_PROD = '1-2'
+224        									OR DIST_PROD = '5-5' OR DIST_PROD = '5-8'
+225        									OR DIST_PROD = '8-8'OR DIST_PROD = '6-8'));
+226          VBAR CITY_CATEGORY / RESPONSE=NUMBER_OF_CUST GROUP=DIST_PROD GROUPDISPLAY=CLUSTER
+227            STAT=MEAN DATASKIN=GLOSS;
+228          XAXIS DISPLAY=(NOLABEL NOTICKS);
+229          YAXIS GRID;
+230        RUN;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.29 seconds
+      
+
+231
+232

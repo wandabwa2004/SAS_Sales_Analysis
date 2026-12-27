@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-12-27T08:21:16.233886Z",
+  "_captured_run_id": "r_2c7da25af12047489d18fd7f5bd779e5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BFRIDAY has 100 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ]
+}

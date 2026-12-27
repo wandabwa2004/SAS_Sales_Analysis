@@ -1,0 +1,77 @@
+1
+2
+3
+4
+5          DATA WORK.BFriday;
+6          INFILE DATALINES DSD TRUNCOVER;
+7          INPUT User_ID Product_ID :$9. Gender :$1. Age :$5. Occupation City_Category :$1. Stay_In_Current_City_Years :$2. Marital_Status Product_Category_1 Product_Category_2 Product_Category_3 Purchase;
+8          DATALINES;
+109        ;
+110        RUN;
+
+NOTE: The data set WORK.BFRIDAY has 100 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        PROC CONTENTS DATA=WORK.BFriday; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114
+115        /*%web_open_table(WORK.IMPORT);
+116
+117        /*PRESENTATION 1. INTRODUCTION - METHODOLOGY*/
+118        TITLE "Exploration of  Black Friday Data";
+119        PROC CONTENTS DATA = WORK.bfriday;
+120        RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        /*OBSERVATIONS*/
+123        PROC PRINT DATA=WORK.BFriday (OBS=2) NOOBS LABEL ; RUN;
+
+NOTE: There were 2 observations read from the data set WORK.BFRIDAY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125
+126        TITLE "Null Values in all variables";
+127        /* CREATE A FORMAT TO GROUP MISSING AND NONMISSING */
+128        PROC FORMAT;
+129         VALUE $MISSFMT ' '='MISSING' OTHER='NOT MISSING';
+130         VALUE  MISSFMT  . ='MISSING' OTHER='NOT MISSING';
+131        RUN;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        PROC FREQ DATA=WORK.BFriday;
+134        FORMAT _CHAR_ $MISSFMT.; /* APPLY FORMAT FOR THE DURATION OF THIS PROC */
+135        TABLES _CHAR_ / MISSING MISSPRINT NOCUM NOPERCENT;
+136        FORMAT _NUMERIC_ MISSFMT.;
+137        TABLES _NUMERIC_ / MISSING MISSPRINT NOCUM NOPERCENT;
+138        RUN;
+NOTE: There were 100 observations read from the data set WORK.BFRIDAY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140
